@@ -1,0 +1,160 @@
+BENCHMARKS
+Lab Amanuensis 0.8 | Offline English speech recognition
+Run date in Kolkata: 2026-12-08
+
+SUMMARY
+All three models matched all eight basic command clips and all numeric values in the main test.
+In the harder terminology test, Base made 6 word edits; Small and Medium each made 3. Small corrected
+“birefringence” and “rheometer” and took 4.34 s per clip, compared with 10.25 s for the same Medium score.
+Base remains the app default for command responsiveness. Small is the best accuracy–latency trade-off
+measured on this fixture. Validate that result with real recordings before choosing a different default.
+
+METHOD
+Handy 0.10.2, packaged CPU settings, Dell G15 (Ryzen 5 5600H). Larger models use the same app audio path.
+Six synthesized phrases per condition, using Microsoft Zira Desktop. Each model received the same segmented clips.
+Four commands and two dictated lab sentences, in quiet and deterministic simulated fan noise.
+Latency is wall time per clip after segmentation, including preprocessing, Handy startup, model load and inference.
+Word error rate (WER) uses the two dictation sentences only. Case, punctuation and equivalent digit spellings are normalized.
+Number match compares the full ordered numeric token list per sentence. Command match uses app parsing, including B2.
+This small, single-voice test does not measure your accent, live microphone, real fan, or broad scientific vocabulary.
+
+RESULTS
+Model                       Condition  Commands  WER (edits/words)   Numbers  Median s   Failures
+ggml-base.en-q5_1           Quiet      4/4       0.0% (0/13)         2/2          1.59          0
+ggml-base.en-q5_1           Fan        4/4       0.0% (0/13)         2/2          1.59          0
+ggml-small.en-q5_1          Quiet      4/4       0.0% (0/13)         2/2          4.34          0
+ggml-small.en-q5_1          Fan        4/4       0.0% (0/13)         2/2          4.32          0
+ggml-medium.en-q5_0         Quiet      4/4       0.0% (0/13)         2/2         10.08          0
+ggml-medium.en-q5_0         Fan        4/4       0.0% (0/13)         2/2          9.56          0
+
+ggml-base.en-q5_1 | Quiet
+  Expected: Start content
+  Heard:    Start content.  [command matched, 2.90 s]
+  Expected: Start observation
+  Heard:    Start observation  [command matched, 1.58 s]
+  Expected: Start readings
+  Heard:    Start readings.  [command matched, 1.58 s]
+  Expected: Select sample B two
+  Heard:    Select Sample B2.  [command matched, 1.60 s]
+  Expected: The mass photometry reading was zero point four five.
+  Heard:    The mass photometry reading was 0.45.  [0 word edits; numbers matched, 1.56 s]
+  Expected: I measured five microliters at P H seven point two.
+  Heard:    I measured 5 microliters at pH 7.2.  [0 word edits; numbers matched, 1.65 s]
+
+ggml-base.en-q5_1 | Simulated fan
+  Expected: Start content
+  Heard:    Start content.  [command matched, 1.58 s]
+  Expected: Start observation
+  Heard:    Start observation  [command matched, 1.51 s]
+  Expected: Start readings
+  Heard:    Start readings.  [command matched, 1.63 s]
+  Expected: Select sample B two
+  Heard:    Select sample B2.  [command matched, 1.61 s]
+  Expected: The mass photometry reading was zero point four five.
+  Heard:    The mass photometry reading was 0.45.  [0 word edits; numbers matched, 1.58 s]
+  Expected: I measured five microliters at P H seven point two.
+  Heard:    I measured 5 microliters at pH 7.2.  [0 word edits; numbers matched, 1.63 s]
+
+ggml-small.en-q5_1 | Quiet
+  Expected: Start content
+  Heard:    Start content  [command matched, 4.52 s]
+  Expected: Start observation
+  Heard:    Start observation  [command matched, 4.23 s]
+  Expected: Start readings
+  Heard:    Start readings  [command matched, 4.22 s]
+  Expected: Select sample B two
+  Heard:    Select sample B2.  [command matched, 4.59 s]
+  Expected: The mass photometry reading was zero point four five.
+  Heard:    The mass photometry reading was 0.45  [0 word edits; numbers matched, 4.34 s]
+  Expected: I measured five microliters at P H seven point two.
+  Heard:    I measured 5 microliters at pH 7.2  [0 word edits; numbers matched, 4.33 s]
+
+ggml-small.en-q5_1 | Simulated fan
+  Expected: Start content
+  Heard:    Start content  [command matched, 4.32 s]
+  Expected: Start observation
+  Heard:    Start observation  [command matched, 4.37 s]
+  Expected: Start readings
+  Heard:    Start readings  [command matched, 4.04 s]
+  Expected: Select sample B two
+  Heard:    Select sample B2.  [command matched, 4.05 s]
+  Expected: The mass photometry reading was zero point four five.
+  Heard:    The mass photometry reading was 0.45  [0 word edits; numbers matched, 4.34 s]
+  Expected: I measured five microliters at P H seven point two.
+  Heard:    I measured 5 microliters at pH 7.2  [0 word edits; numbers matched, 4.32 s]
+
+ggml-medium.en-q5_0 | Quiet
+  Expected: Start content
+  Heard:    Start Content  [command matched, 9.14 s]
+  Expected: Start observation
+  Heard:    Start observation.  [command matched, 9.38 s]
+  Expected: Start readings
+  Heard:    Start readings  [command matched, 10.27 s]
+  Expected: Select sample B two
+  Heard:    Select sample B2.  [command matched, 10.20 s]
+  Expected: The mass photometry reading was zero point four five.
+  Heard:    The mass photometry reading was 0.45.  [0 word edits; numbers matched, 10.09 s]
+  Expected: I measured five microliters at P H seven point two.
+  Heard:    I measured 5 microliters at pH 7.2.  [0 word edits; numbers matched, 10.07 s]
+
+ggml-medium.en-q5_0 | Simulated fan
+  Expected: Start content
+  Heard:    Start Content  [command matched, 9.49 s]
+  Expected: Start observation
+  Heard:    Start observation.  [command matched, 9.29 s]
+  Expected: Start readings
+  Heard:    Start readings.  [command matched, 9.55 s]
+  Expected: Select sample B two
+  Heard:    Select sample B2.  [command matched, 9.56 s]
+  Expected: The mass photometry reading was zero point four five.
+  Heard:    The mass photometry reading was 0.45.  [0 word edits; numbers matched, 9.68 s]
+  Expected: I measured five microliters at P H seven point two.
+  Heard:    I measured 5 microliters at pH 7.2.  [0 word edits; numbers matched, 9.73 s]
+
+Model files: https://huggingface.co/ggerganov/whisper.cpp/tree/main
+
+TERMINOLOGY CHALLENGE
+Lab Amanuensis 0.8 | Offline English speech recognition
+Run date in Kolkata: 2026-12-08
+
+METHOD
+Handy 0.10.2, packaged CPU settings, Dell G15 (Ryzen 5 5600H). Larger models use the same app audio path.
+Three synthesized lab sentences, using Microsoft Zira Desktop. Each model received the same segmented clips.
+Technical vocabulary and numbers, with simulated fan noise and speech 6 dB below the main test.
+Latency is wall time per clip after segmentation, including preprocessing, Handy startup, model load and inference.
+Word error rate (WER) uses the dictation sentences. Case, punctuation and equivalent digit spellings are normalized.
+Number match compares the full ordered numeric token list per sentence.
+This small, single-voice test does not measure your accent, live microphone, real fan, or broad scientific vocabulary.
+
+RESULTS
+Model                       Condition  Commands  WER (edits/words)   Numbers  Median s   Failures
+ggml-base.en-q5_1           Fan        n/a       21.4% (6/28)        3/3          1.61          0
+ggml-small.en-q5_1          Fan        n/a       10.7% (3/28)        3/3          4.34          0
+ggml-medium.en-q5_0         Fan        n/a       10.7% (3/28)        3/3         10.25          0
+
+ggml-base.en-q5_1 | Simulated fan
+  Expected: Birefringence increased as the refractive index shifted by zero point zero seven.
+  Heard:    By refringence increased as the refractive index shifted by 0.07.  [2 word edits; numbers matched, 1.70 s]
+  Expected: The rheometer indicated a viscoelastic response at one point two pascal seconds.
+  Heard:    The reometer indicated a viscoelastic response at 1.2 Pascal seconds.  [1 word edits; numbers matched, 1.58 s]
+  Expected: The fluorometer showed photobleaching and a reading of zero point zero nine.
+  Heard:    The fluorometer showed photo bleaching in a reading of 0.09.  [3 word edits; numbers matched, 1.61 s]
+
+ggml-small.en-q5_1 | Simulated fan
+  Expected: Birefringence increased as the refractive index shifted by zero point zero seven.
+  Heard:    birefringence increased as the refractive index shifted by 0.07.  [0 word edits; numbers matched, 4.38 s]
+  Expected: The rheometer indicated a viscoelastic response at one point two pascal seconds.
+  Heard:    The rheometer indicated a viscoelastic response at 1.2 pascal seconds.  [0 word edits; numbers matched, 4.34 s]
+  Expected: The fluorometer showed photobleaching and a reading of zero point zero nine.
+  Heard:    The fluorometer showed photo bleaching in a reading of 0.09.  [3 word edits; numbers matched, 4.20 s]
+
+ggml-medium.en-q5_0 | Simulated fan
+  Expected: Birefringence increased as the refractive index shifted by zero point zero seven.
+  Heard:    Birefringence increased as the refractive index shifted by 0.07.  [0 word edits; numbers matched, 10.42 s]
+  Expected: The rheometer indicated a viscoelastic response at one point two pascal seconds.
+  Heard:    The rheometer indicated a viscoelastic response at 1.2 Pascal seconds.  [0 word edits; numbers matched, 10.25 s]
+  Expected: The fluorometer showed photobleaching and a reading of zero point zero nine.
+  Heard:    The fluorometer showed photo bleaching in a reading of 0.09.  [3 word edits; numbers matched, 9.88 s]
+
+Model files: https://huggingface.co/ggerganov/whisper.cpp/tree/main
+

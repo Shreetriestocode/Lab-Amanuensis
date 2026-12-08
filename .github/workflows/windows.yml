@@ -1,0 +1,22 @@
+name: Windows build and self-test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  self-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: cmd
+        run: build.cmd
+      - name: Run offline self-test
+        shell: pwsh
+        run: |
+          $folder = Join-Path $env:RUNNER_TEMP 'lab-amanuensis-self-test'
+          $test = Start-Process .\dist\LabAmanuensis.exe -ArgumentList @('--self-test', ('"' + $folder + '"')) -Wait -PassThru
+          Get-Content -LiteralPath (Join-Path $folder 'results.txt')
+          exit $test.ExitCode

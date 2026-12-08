@@ -1,0 +1,31 @@
+# Local builds and third-party runtime/model downloads
+/dist/
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+*.msi
+*.bin
+*.gguf
+*.onnx
+*.download
+*.setup-*/
+Handy/
+
+# Local notes, captures, and test output
+*.docx
+*.docx.*.tmp
+*.wav
+*.log
+*.zip
+results.txt
+engine-results.txt
+table-results.txt
+microphones.txt
+
+# Editor and Windows files
+.vs/
+*.user
+Thumbs.db
+Desktop.ini
