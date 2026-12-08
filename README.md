@@ -2,13 +2,13 @@
 
 **An offline, hands-free lab notebook for Windows.** Open it with one click before approaching the hood, choose where the notes should go, and finish the short microphone setup. Then use your voice to write and organize the record while your hands stay on the work.
 
-## The moment this is for
+## What's added over Handy? what's new here?
 
-You are working in a BSL accredited lab. You are working with cell culture, adding different media, or working with some interactive material that is supposed to instigate changes in cell, or an high consequence pathogens. The keyboard is across the bench, your gloves are on, and the hood is running. By the time you get back to the computer (or possibly your notebook), (**to note down techniques, not just the methods**) after you finish the bench work, whatever changes you observed, or wanted to be written are scrambled like the egg you might have for breakfast.
+You are working in a BSL accredited lab. You are working with cell culture, adding different media, or working with some interactive material that is supposed to instigate changes in cell, or an high consequence pathogens. The keyboard is across the bench, your gloves are on, and the hood is running. By the time you get back to the computer (or possibly your notebook), (**to note down techniques, not just the methods**) after you finish the bench work, whatever changes you observed, or wanted to be written are scrambled like the egg you might have had for breakfast.
 
 With Lab Amanuensis, you set up the microphone before starting. The app listens for 15 seconds to calibrate against the background noise and gives you two short phrases to check your tone and pronunciation. When you have a thought to capture, say **“Start content”** and speak freely. That goes into the **Notebook**, where rough notes, reminders, and questions belong. When an observation or reading belongs to a particular sample, say **“Move to sample table 1,” “Select sample 3,”** and **“Start observation”** or **“Start readings.”** The entry stays with that sample. Later, open the same record, select the same row, and add what you learned.
 
-The difference is **voice control of where the words go**. The same commands that start and stop dictation can open another table, create a sample entry, flag a row, or return to the notebook. Once set up, recognition and Word saving run locally, without an account or network connection.
+The difference is **voice control of where the words go**. The same commands that start and stop dictation can open another table, create a sample entry, flag a row, or return to the notebook. Once set up, recognition and Word saving run locally, without an account or network connection. The app is still in development. Feel free to reach out if you have suggestions.
 
 ## Get started
 
